@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能会议室预定助手｜首页高保真预览</title>
+  <style>
+    :root {
+      --brand: #2563eb;
+      --brand-2: #1d4ed8;
+      --brand-soft: #eff6ff;
+      --brand-line: rgba(37, 99, 235, 0.18);
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #eef2f7;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --success: #16a34a;
+      --success-soft: #ecfdf3;
+      --warning: #d97706;
+      --warning-soft: #fff7ed;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --disabled: #94a3b8;
+      --disabled-bg: #f1f5f9;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-pill: 999px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background:
+        linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.6), transparent 72%);
+      z-index: -1;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.18);
+      outline-offset: 2px;
+    }
+
+    .shell {
+      width: 1440px;
+      min-height: 900px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) 360px;
+      gap: 20px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      height: calc(100vh - 48px);
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 8px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+    }
+
+    .brand-title {
+      display: grid;
+      gap: 2px;
+    }
+
+    .brand-title strong {
+      font-size: 15px;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-title span {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .nav-section {
+      padding: 16px 4px 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav-label {
+      padding: 0 10px 8px;
+      color: var(--text-subtle);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      color: var(--text-secondary);
+      background: transparent;
+      font-size: 14px;
+      font-weight: 650;
+      transition: background 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .nav-item:hover {
+      background: var(--surface-3);
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      color: var(--brand);
+      background: var(--brand-soft);
+      box-shadow: inset 0 0 0 1px var(--brand-line);
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .main {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+    }
+
+    .center-panel,
+    .assistant-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .center-panel {
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .greeting {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+    }
+
+    .filter-section {
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface-2);
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-title-row h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .section-title-row p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .filter-select {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 650;
+      outline: 0;
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+
+    .filter-select:hover,
+    .filter-select:focus {
+      border-color: var(--brand-line);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+    }
+
+    .filter-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .active-filter-bar {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .active-filter-bar strong {
+      color: var(--brand);
+      font-size: 13px;
+    }
+
+    .active-filter-bar span {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .room-section {
+      margin-top: 18px;
+    }
+
+    .room-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .room-toolbar h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .room-toolbar p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      gap: 3px;
+    }
+
+    .view-tab {
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .view-tab.active {
+      color: var(--text-main);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .room-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .room-list {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .room-list-scroll {
+      overflow-x: auto;
+    }
+
+    .room-list-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.7fr 0.9fr 1.1fr 1.1fr 0.7fr 110px;
+      gap: 12px;
+      align-items: center;
+      min-width: 820px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      transition: background 150ms var(--ease);
+      cursor: pointer;
+    }
+
+    .room-list-row:last-child {
+      border-bottom: 0;
+    }
+
+    .room-list-row:hover {
+      background: var(--surface-2);
+    }
+
+    .room-list-header {
+      padding: 11px 16px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .room-list-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .room-list-title strong {
+      display: block;
+      font-size: 14px;
+      letter-spacing: -0.1px;
+    }
+
+    .room-list-title span {
+      display: block;
+      margin-top: 3px;
+      color: var(--text-muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .room-list-cell {
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .room-list-cell strong {
+      color: var(--text-main);
+    }
+
+    .room-card {
+      position: relative;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease), transform 150ms var(--ease);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .room-card:hover {
+      border-color: rgba(37, 99, 235, 0.28);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .room-card.recommended {
+      border-color: rgba(37, 99, 235, 0.24);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.08);
+    }
+
+    .room-card.unavailable {
+      background: #fafafa;
+    }
+
+    .room-card.unavailable::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        135deg,
+        rgba(220, 38, 38, 0.035) 0,
+        rgba(220, 38, 38, 0.035) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      pointer-events: none;
+    }
+
+    .room-top {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 1;
+    }
+
+    .room-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .room-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-line);
+      flex: 0 0 auto;
+    }
+
+    .room-name strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .room-name span {
+      display: block;
+      margin-top: 4px;
+      color: var(--text-muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-pill.available {
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .status-pill.busy {
+      color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .status-pill.mismatched {
+      color: #64748b;
+      background: #f1f5f9;
+    }
+
+    .status-pill.unavailable {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .status-pill.busy {
+      color: #92400e;
+      background: #fef3c7;
+    }
+
+    .status-pill.review {
+      color: #475569;
+      background: #f1f5f9;
+    }
+
+    .room-meta {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      z-index: 1;
+    }
+
+    .meta-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .meta-value {
+      margin-top: 5px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .device-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .device {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .device.matched {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: var(--brand-line);
+    }
+
+    .room-note {
+      position: relative;
+      z-index: 1;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .room-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease), transform 150ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--brand);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-2);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-secondary {
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost {
+      color: var(--text-muted);
+      background: transparent;
+    }
+
+    .btn-sm {
+      min-height: 30px;
+      padding: 0 11px;
+      font-size: 12px;
+    }
+
+    .btn-disabled {
+      color: var(--disabled);
+      background: var(--disabled-bg);
+      border: 1px solid var(--line);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .assistant-panel {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      height: calc(100vh - 48px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .assistant-header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .assistant-header h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .assistant-header p {
+      margin: 5px 0 0;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .assistant-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: var(--success);
+      background: var(--success-soft);
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .assistant-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .chat-scroll {
+      padding: 16px 18px;
+      overflow: auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .message {
+      display: grid;
+      gap: 6px;
+      max-width: 92%;
+    }
+
+    .message.user {
+      justify-self: end;
+    }
+
+    .message.agent {
+      justify-self: start;
+    }
+
+    .message-label {
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 750;
+      padding: 0 2px;
+    }
+
+    .bubble {
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .message.user .bubble {
+      color: white;
+      background: var(--brand);
+      border-color: var(--brand);
+      border-bottom-right-radius: 6px;
+    }
+
+    .message.agent .bubble {
+      border-bottom-left-radius: 6px;
+    }
+
+    .quick-actions {
+      padding: 0 18px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .quick-label {
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-chip {
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .quick-chip:hover {
+      border-color: var(--brand-line);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .composer {
+      margin: 0 18px 18px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 10px;
+    }
+
+    .composer textarea {
+      width: 100%;
+      min-height: 72px;
+      resize: none;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .composer textarea::placeholder {
+      color: var(--text-subtle);
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .composer-hint {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .kbd {
+      display: inline-grid;
+      place-items: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: #0f172a;
+      color: white;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      right: 32px;
+      bottom: 32px;
+      width: 360px;
+      padding: 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 180ms var(--ease), opacity 180ms var(--ease);
+      z-index: 20;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 900;
+    }
+
+    .toast strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .toast p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .toast-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--surface-3);
+      color: var(--text-muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+
+    .modal-backdrop.show {
+      display: grid;
+    }
+
+    .modal {
+      width: 430px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transform: translateY(8px) scale(0.98);
+      opacity: 0;
+      transition: transform 180ms var(--ease), opacity 180ms var(--ease);
+    }
+
+    .modal-backdrop.show .modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .modal-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+
+    .modal-header p {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .modal-body {
+      padding: 16px 20px 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .modal-time {
+      width: min(760px, calc(100vw - 48px));
+      max-height: calc(100vh - 96px);
+      overflow: hidden;
+    }
+
+    .modal-time .modal-body {
+      overflow: auto;
+      max-height: calc(100vh - 192px);
+    }
+
+    .time-summary {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-2);
+      display: grid;
+      gap: 8px;
+    }
+
+    .time-summary strong {
+      font-size: 13px;
+    }
+
+    .time-summary span {
+      color: var(--text-secondary);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-2);
+    }
+
+    .time-slot {
+      min-height: 58px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      text-align: left;
+      transition: border-color 150ms var(--ease), background 150ms var(--ease), transform 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+
+    .time-slot:hover:not(:disabled) {
+      border-color: rgba(37, 99, 235, 0.35);
+      background: var(--brand-soft);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .time-slot.selected {
+      border-color: rgba(37, 99, 235, 0.45);
+      background: #dbeafe;
+      color: #1e40af;
+      box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.18);
+    }
+
+    .time-slot.booked {
+      border-color: rgba(220, 38, 38, 0.18);
+      background: #fef2f2;
+      color: #991b1b;
+      cursor: not-allowed;
+    }
+
+    .time-slot.booked .time-person {
+      color: #b91c1c;
+    }
+
+    .time-slot.needs-review {
+      border-color: rgba(100, 116, 139, 0.2);
+      background: #f8fafc;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .time-slot .time-label {
+      font-size: 12px;
+      font-weight: 850;
+      color: inherit;
+    }
+
+    .time-slot .time-person {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .time-slot.selected .time-person {
+      color: #1e40af;
+    }
+
+    .time-slot.selected .time-label {
+      color: #1e40af;
+    }
+
+    .time-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 0 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .legend-dot.available {
+      background: var(--success-soft);
+      border-color: rgba(22, 163, 74, 0.28);
+    }
+
+    .legend-dot.selected {
+      background: #dbeafe;
+      border-color: rgba(37, 99, 235, 0.45);
+    }
+
+    .legend-dot.booked {
+      background: #fef2f2;
+      border-color: rgba(220, 38, 38, 0.18);
+    }
+
+    .legend-dot.review {
+      background: #f8fafc;
+      border-color: rgba(100, 116, 139, 0.2);
+    }
+
+    .confirm-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .confirm-row strong {
+      color: var(--text-main);
+    }
+
+    .confirm-row span {
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 1180px) {
+      .shell {
+        grid-template-columns: 220px 1fr;
+      }
+
+      .assistant-panel {
+        grid-column: 1 / -1;
+        height: auto;
+      }
+
+      .chat-scroll {
+        max-height: 420px;
+      }
+
+      .time-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .filter-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .room-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .time-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .modal {
+        width: calc(100vw - 32px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <aside class="nav" aria-label="主导航">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13.5 12 6l7 7.5V20a1 1 0 0 1-1 1h-5v-6H11v6H6a1 1 0 0 1-1-1v-6.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9 6.5 12 4l3 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <strong>Meeting Assistant</strong>
+          <span>智能会议室预定</span>
+        </div>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-label">Main</div>
+        <button class="nav-item active" type="button">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 13.5 12 5l8 8.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-6.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          预定助手
+        </button>
+        <button class="nav-item" type="button">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 6h14M5 12h14M5 18h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 3v18M16 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          会议室日历
+        </button>
+        <button class="nav-item" type="button">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.6-4 4.3-6 8-6s6.4 2 8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          我的预约
+        </button>
+      </nav>
+    </aside>
+
+    <section class="main">
+      <div class="center-panel">
+        <p class="greeting">你好，张三（用户名）</p>
+
+        <section class="filter-section" aria-labelledby="filter-title">
+          <div class="section-title-row">
+            <div>
+              <h2 id="filter-title">手动筛选</h2>
+              <p>选择日期、时间、人数和设备后，下方会议室列表会保持对应筛选口径。</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="clearFilters" type="button">清空筛选</button>
+          </div>
+
+          <div class="filter-grid">
+            <div class="filter-group">
+              <div class="filter-label">日期</div>
+              <select class="filter-select" aria-label="筛选日期">
+                <option>今天</option>
+                <option>明天</option>
+                <option selected>下周二</option>
+                <option>自定义</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-label">时间</div>
+              <select class="filter-select" aria-label="筛选时间">
+                <option>09:00-10:00</option>
+                <option selected>10:00-11:00</option>
+                <option>14:00-15:00</option>
+                <option>自定义</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-label">人数</div>
+              <select class="filter-select" aria-label="筛选人数">
+                <option>1-2 人</option>
+                <option>3-4 人</option>
+                <option selected>5-6 人</option>
+                <option>7-10 人</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-label">设备</div>
+              <select class="filter-select" aria-label="筛选设备">
+                <option>全部</option>
+                <option selected>白板</option>
+                <option>显示屏</option>
+                <option>白板+显示屏</option>
+                <option>视频会议</option>
+                <option>投影</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="active-filter-bar">
+            <strong>已应用筛选</strong>
+            <span>下周二 · 10:00—11:00 · 5 人 · 白板、显示屏</span>
+          </div>
+        </section>
+
+        <section class="room-section" aria-labelledby="room-title">
+          <div class="room-toolbar">
+            <div>
+              <h2 id="room-title">所有会议室列表</h2>
+              <p>按当前筛选条件展示会议室容量、设备、位置、可用时段与状态。</p>
+            </div>
+            <div class="view-tabs" aria-label="视图切换">
+              <button class="view-tab active" type="button">卡片</button>
+              <button class="view-tab" type="button">列表</button>
+            </div>
+          </div>
+
+          <div class="room-grid" id="roomGrid"></div>
+          <div class="room-list" id="roomList">
+            <div class="room-list-scroll" id="roomListScroll"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="assistant-panel" aria-label="自然语言预定入口">
+      <div class="assistant-header">
+        <div>
+          <h1>自然语言预定入口</h1>
+          <p>支持多轮补充需求，例如调整时间、增加设备、只看指定楼层或排除不可用房间。</p>
+        </div>
+        <span class="assistant-badge">在线</span>
+      </div>
+
+      <div class="chat-scroll" id="chatScroll">
+        <div class="message user">
+          <div class="message-label">你</div>
+          <div class="bubble">下周二 10:00—11:00 想约一间小会议室开项目讨论，帮我看看有哪些可以用。</div>
+        </div>
+
+        <div class="message agent">
+          <div class="message-label">Agent</div>
+          <div class="bubble">已识别需求：下周二、10:00—11:00、5 人、项目讨论，偏好小会议室。正在检查开放规则和冲突记录。</div>
+        </div>
+
+        <div class="message user">
+          <div class="message-label">你</div>
+          <div class="bubble">需要白板和显示屏，优先 5 楼。</div>
+        </div>
+
+        <div class="message agent">
+          <div class="message-label">Agent</div>
+          <div class="bubble">已加入设备条件：白板、显示屏。当前可预定：503、506、会议室一。505 因“每周二全天不可用”已排除。</div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <div class="quick-label">快捷补充</div>
+        <div class="quick-chips">
+          <button class="quick-chip" type="button" onclick="sendQuick('只看 5 楼')">只看 5 楼</button>
+          <button class="quick-chip" type="button" onclick="sendQuick('调整到 14:00—15:00')">调整到 14:00—15:00</button>
+          <button class="quick-chip" type="button" onclick="sendQuick('排除活动室')">排除活动室</button>
+          <button class="quick-chip" type="button" onclick="sendQuick('推荐最安静的')">推荐最安静的</button>
+        </div>
+      </div>
+
+      <div class="composer">
+        <textarea id="chatInput" placeholder="继续输入需求，例如：改成 6 人 / 需要视频会议设备 / 只要今天可用"></textarea>
+        <div class="composer-footer">
+          <span class="composer-hint"><span class="kbd">Enter</span> 发送</span>
+          <button class="btn btn-primary" type="button" onclick="sendMessage()">发送</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite">
+    <div class="toast-icon">✓</div>
+    <div>
+      <strong id="toastTitle">预定请求已提交</strong>
+      <p id="toastMessage">Agent 正在锁定目标时段，并进行最终冲突校验。</p>
+    </div>
+    <button class="toast-close" type="button" onclick="hideToast()" aria-label="关闭">×</button>
+  </div>
+
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal modal-time" id="timeModal">
+      <div class="modal-header">
+        <h3 id="modalTitle">选择可预定时间</h3>
+        <p id="modalSubtitle">请选择日期，并勾选 00:00-24:00 中未被预定的半小时块。</p>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('bookingModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalBody = document.getElementById('modalBody');
+    const chatInput = document.getElementById('chatInput');
+    const chatScroll = document.getElementById('chatScroll');
+    const toast = document.querySelector('.toast');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastMessage = document.getElementById('toastMessage');
+    const roomGrid = document.getElementById('roomGrid');
+    const roomListScroll = document.getElementById('roomListScroll');
+    const roomList = document.getElementById('roomList');
+    const viewTabs = document.querySelectorAll('.view-tab');
+    const filterSelects = document.querySelectorAll('.filter-select');
+    const activeFilterText = document.querySelector('.active-filter-bar span');
+    const clearFilters = document.getElementById('clearFilters');
+
+    const roomData = [
+      {
+        name: '503',
+        subtitle: '5F · 北侧小会议室',
+        capacity: 6,
+        floor: '5F',
+        location: '5F 北侧',
+        devices: ['白板', '显示屏'],
+        defaultTime: '10:00-11:00',
+        status: '可预定',
+        note: '匹配当前 5 人项目讨论需求，容量适中，设备完整。',
+        recommended: true
+      },
+      {
+        name: '506',
+        subtitle: '5F · 南侧协作会议室',
+        capacity: 8,
+        floor: '5F',
+        location: '5F 南侧',
+        devices: ['白板', '显示屏'],
+        defaultTime: '09:30-12:00',
+        status: '可预定',
+        note: '容量更宽松，适合需要更多讨论空间的项目会议。',
+        recommended: true
+      },
+      {
+        name: '会议室一',
+        subtitle: '5F · 标准会议室',
+        capacity: 8,
+        floor: '5F',
+        location: '5F 标准区',
+        devices: ['白板', '显示屏'],
+        defaultTime: '10:00-11:00',
+        status: '可预定',
+        note: '满足设备条件，适合跨部门会议。',
+        recommended: false
+      },
+      {
+        name: '会议室二',
+        subtitle: '5F · 视频会议会议室',
+        capacity: 10,
+        floor: '5F',
+        location: '5F 会议区',
+        devices: ['显示屏', '视频会议'],
+        defaultTime: '11:30 后',
+        status: '使用中',
+        note: '当前时段被占用，且缺少白板设备，不推荐当前筛选结果。',
+        recommended: false
+      },
+      {
+        name: '活动室',
+        subtitle: '5F · 公共活动空间',
+        capacity: 20,
+        floor: '5F',
+        location: '5F 公共区',
+        devices: ['投影', '音响'],
+        defaultTime: '需审批',
+        status: '需确认',
+        note: '容量明显大于当前需求，适合团建或大型活动，不建议用于 5 人项目讨论。',
+        recommended: false
+      },
+      {
+        name: '505',
+        subtitle: '5F · 临时支持会议室',
+        capacity: 6,
+        floor: '5F',
+        location: '5F 中部',
+        devices: ['白板', '显示屏'],
+        defaultTime: '规则过滤',
+        status: '不可用',
+        note: '虽然设备满足条件，但被开放规则过滤，不会进入可预定推荐。',
+        recommended: false
+      }
+    ];
+
+    const bookedSlots = {
+      '503': {
+        '09:00': '李四',
+        '09:30': '李四',
+        '14:00': '王五',
+        '14:30': '王五',
+        '15:00': '王五'
+      },
+      '506': {
+        '10:30': '产品组',
+        '11:00': '产品组',
+        '16:00': '赵六',
+        '16:30': '赵六'
+      },
+      '会议室一': {
+        '08:00': '财务部',
+        '08:30': '财务部',
+        '13:00': '面试安排'
+      },
+      '会议室二': {
+        '09:00': '周会',
+        '09:30': '周会',
+        '10:00': '周会',
+        '10:30': '周会'
+      },
+      '活动室': {
+        '15:00': '培训',
+        '15:30': '培训',
+        '16:00': '培训'
+      },
+      '505': {}
+    };
+
+    let currentRoom = null;
+    let selectedSlots = [];
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value);
+    }
+
+    function getFilterValues() {
+      return {
+        date: filterSelects[0].value,
+        time: filterSelects[1].value,
+        people: filterSelects[2].value,
+        device: filterSelects[3].value
+      };
+    }
+
+    function parsePeopleRange(value) {
+      const parts = String(value).replace(' 人', '').split('-').map(Number);
+      return { min: parts[0], max: parts[1] || parts[0] };
+    }
+
+    function parseTimeRange(value) {
+      if (value.includes('后')) {
+        return { start: timeToMinutes(value.replace(' 后', '')), end: 1440 };
+      }
+      const normalized = value.replace('—', '-');
+      const parts = normalized.split('-').map(timeToMinutes);
+      return { start: parts[0], end: parts[1] };
+    }
+
+    function timeToMinutes(value) {
+      const parts = value.trim().split(':').map(Number);
+      return parts[0] * 60 + (parts[1] || 0);
+    }
+
+    function minutesToTime(minutes) {
+      if (minutes >= 1440) return '24:00';
+      const hour = Math.floor(minutes / 60);
+      const minute = minutes % 60;
+      return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+    }
+
+    function rangesOverlap(aStart, aEnd, bStart, bEnd) {
+      return aStart < bEnd && bStart < aEnd;
+    }
+
+    function deviceMatches(roomDevices, filterDevice) {
+      if (filterDevice === '全部') return true;
+      if (filterDevice === '白板+显示屏') {
+        return roomDevices.includes('白板') && roomDevices.includes('显示屏');
+      }
+      return roomDevices.includes(filterDevice);
+    }
+
+    function statusClass(status) {
+      const map = {
+        '可预定': 'available',
+        '使用中': 'busy',
+        '需确认': 'review',
+        '不可用': 'unavailable',
+        '不匹配': 'mismatched'
+      };
+      return map[status] || 'available';
+    }
+
+    function evaluateRoom(room, filters) {
+      const result = Object.assign({}, room);
+      const people = parsePeopleRange(filters.people);
+      const selectedRange = parseTimeRange(filters.time);
+      const roomRange = parseTimeRange(room.defaultTime);
+
+      result.available = true;
+      result.reason = room.note;
+      result.availableTime = room.defaultTime;
+
+      if (filters.date === '下周二' && room.name === '505') {
+        result.available = false;
+        result.status = '不可用';
+        result.availableTime = '规则过滤';
+        result.reason = '每周二全天不可用，已从当前筛选结果中排除。';
+        return result;
+      }
+
+      if (!deviceMatches(room.devices, filters.device)) {
+        result.available = false;
+        result.status = '不匹配';
+        result.availableTime = '设备不满足';
+        result.reason = `缺少当前筛选设备：${filters.device}。`;
+        return result;
+      }
+
+      if (people.max > room.capacity) {
+        result.available = false;
+        result.status = '不匹配';
+        result.availableTime = '容量不足';
+        result.reason = '当前筛选人数超过会议室容量。';
+        return result;
+      }
+
+      if (room.name === '505') {
+        result.available = false;
+        result.status = '不可用';
+        result.availableTime = '规则过滤';
+        result.reason = '该会议室受开放规则限制，暂不可直接预定。';
+        return result;
+      }
+
+      if (filters.time !== '自定义' && room.defaultTime !== '需审批') {
+        const isAvailable = rangesOverlap(selectedRange.start, selectedRange.end, roomRange.start, roomRange.end);
+        if (!isAvailable) {
+          result.available = false;
+          result.status = '不匹配';
+          result.availableTime = '当前时段不可用';
+          result.reason = '当前筛选时段不在该会议室开放范围内。';
+          return result;
+        }
+      }
+
+      if (room.status === '使用中') {
+        result.status = '使用中';
+        result.available = false;
+        result.availableTime = '需查看时段';
+        result.reason = '当前筛选时段存在占用，请进入时间卡片查看可点选块。';
+        return result;
+      }
+
+      if (room.status === '需确认') {
+        result.status = '需确认';
+        result.available = true;
+        result.availableTime = '需审批';
+        result.reason = '该空间可提交确认申请，最终结果需管理员确认。';
+        return result;
+      }
+
+      result.status = '可预定';
+      result.availableTime = room.defaultTime;
+      result.reason = '满足当前筛选条件，可进入时间卡片选择半小时块。';
+      return result;
+    }
+
+    function renderRoomCard(room) {
+      const className = statusClass(room.status);
+      const disabled = className === 'unavailable';
+      const buttonLabel = {
+        available: '选择时间',
+        busy: '查看时段',
+        review: '申请确认',
+        unavailable: '规则过滤',
+        mismatched: '选择时间'
+      }[className];
+
+      return `
+        <article class="room-card ${room.recommended ? 'recommended' : ''}" data-room-card data-room="${escapeAttr(room.name)}">
+          <div class="room-top">
+            <div class="room-name">
+              <div class="room-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 19V5.8A1.8 1.8 0 0 1 5.8 4h12.4A1.8 1.8 0 0 1 20 5.8V19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 9h16M9 4v15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <strong>${escapeHtml(room.name)}</strong>
+                <span>${escapeHtml(room.subtitle)}</span>
+              </div>
+            </div>
+            <span class="status-pill ${className}">${escapeHtml(room.status)}</span>
+          </div>
+          <div class="room-meta">
+            <div class="meta-item">
+              <div class="meta-label">容量</div>
+              <div class="meta-value">${room.capacity} 人</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">位置</div>
+              <div class="meta-value">${escapeHtml(room.location)}</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">可预定时段</div>
+              <div class="meta-value">${escapeHtml(room.availableTime)}</div>
+            </div>
+          </div>
+          <div class="device-row">
+            ${room.devices.map(function(device) {
+              const filters = getFilterValues();
+              const matched = deviceMatches(room.devices, filters.device) && (filters.device === '全部' || filters.device === '白板+显示屏' || device === filters.device);
+              return `<span class="device ${matched ? 'matched' : ''}">${escapeHtml(device)}</span>`;
+            }).join('')}
+          </div>
+          <div class="room-note">${escapeHtml(room.reason)}</div>
+          <div class="room-actions">
+            <button class="btn ${className === 'available' ? 'btn-primary' : className === 'unavailable' ? 'btn-disabled' : 'btn-secondary'}" type="button" ${disabled ? 'disabled' : ''} onclick="event.stopPropagation(); openTimePicker('${escapeAttr(room.name)}')">${buttonLabel}</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRoomListRow(room) {
+      const className = statusClass(room.status);
+      const disabled = className === 'unavailable';
+      const buttonLabel = {
+        available: '选择时间',
+        busy: '查看时段',
+        review: '申请确认',
+        unavailable: '规则过滤',
+        mismatched: '选择时间'
+      }[className];
+
+      return `
+        <div class="room-list-row" data-room-list-row data-room="${escapeAttr(room.name)}">
+          <div class="room-list-title">
+            <div class="room-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 19V5.8A1.8 1.8 0 0 1 5.8 4h12.4A1.8 1.8 0 0 1 20 5.8V19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 9h16M9 4v15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div><strong>${escapeHtml(room.name)}</strong><span>${escapeHtml(room.subtitle)}</span></div>
+          </div>
+          <div class="room-list-cell"><strong>${room.capacity} 人</strong></div>
+          <div class="room-list-cell">${escapeHtml(room.location)}</div>
+          <div class="room-list-cell">${room.devices.map(function(device) { return `<span class="device">${escapeHtml(device)}</span>`; }).join(' ')}</div>
+          <div class="room-list-cell">${escapeHtml(room.availableTime)}</div>
+          <div class="room-list-cell"><span class="status-pill ${className}">${escapeHtml(room.status)}</span></div>
+          <div class="room-actions"><button class="btn ${className === 'available' ? 'btn-primary' : className === 'unavailable' ? 'btn-disabled' : 'btn-secondary'} btn-sm" type="button" ${disabled ? 'disabled' : ''} onclick="event.stopPropagation(); openTimePicker('${escapeAttr(room.name)}')">${buttonLabel}</button></div>
+        </div>
+      `;
+    }
+
+    function renderRooms() {
+      const filters = getFilterValues();
+      const evaluatedRooms = roomData.map(function(room) {
+        return evaluateRoom(room, filters);
+      });
+
+      roomGrid.innerHTML = evaluatedRooms.map(renderRoomCard).join('');
+      roomListScroll.innerHTML = `
+        <div class="room-list-row room-list-header">
+          <div>会议室</div>
+          <div>容量</div>
+          <div>位置</div>
+          <div>设备</div>
+          <div>可预定时段</div>
+          <div>状态</div>
+          <div>操作</div>
+        </div>
+        ${evaluatedRooms.map(renderRoomListRow).join('')}
+      `;
+
+      activeFilterText.textContent = `${filters.date} · ${filters.time} · ${filters.people} · ${filters.device}`;
+    }
+
+    function createTimeSlots() {
+      const slots = [];
+      for (let i = 0; i < 48; i += 1) {
+        const start = i * 30;
+        const end = start + 30;
+        slots.push({
+          key: minutesToTime(start),
+          label: `${minutesToTime(start)}-${minutesToTime(end)}`
+        });
+      }
+      return slots;
+    }
+
+    function timeToIndex(time) {
+      return timeToMinutes(time) / 30;
+    }
+
+    function formatSelectedSlots(slots) {
+      const indices = slots.map(timeToIndex).sort(function(a, b) { return a - b; });
+      if (indices.length === 0) return '尚未选择时间块';
+
+      const ranges = [];
+      let start = indices[0];
+      let previous = indices[0];
+
+      indices.slice(1).forEach(function(index) {
+        if (index === previous + 1) {
+          previous = index;
+          return;
+        }
+        ranges.push([start, previous]);
+        start = index;
+        previous = index;
+      });
+
+      ranges.push([start, previous]);
+
+      return ranges.map(function(range) {
+        return `${minutesToTime(range[0] * 30)}-${minutesToTime((range[1] + 1) * 30)}`;
+      }).join('、');
+    }
+
+    function getSlotState(roomName, time) {
+      if (roomName === '505') {
+        return { booked: true, rule: true, className: 'booked', person: '规则过滤' };
+      }
+
+      const bookedPerson = bookedSlots[roomName] && bookedSlots[roomName][time];
+      if (bookedPerson) {
+        return { booked: true, className: 'booked', person: bookedPerson };
+      }
+
+      if (roomName === '活动室') {
+        return { booked: false, needsReview: true, className: 'needs-review', person: '需确认' };
+      }
+
+      return { booked: false, className: 'available', person: '可预定' };
+    }
+
+    function renderTimeSlot(slot, roomName) {
+      const state = getSlotState(roomName, slot.key);
+      const selected = selectedSlots.includes(slot.key);
+      const disabled = state.booked;
+      const personText = selected ? '已选择' : state.person;
+
+      return `
+        <button
+          type="button"
+          class="time-slot ${state.className} ${selected ? 'selected' : ''}"
+          data-time="${escapeAttr(slot.key)}"
+          aria-pressed="${selected}"
+          ${disabled ? 'disabled' : ''}
+        >
+          <span class="time-label">${escapeHtml(slot.label)}</span>
+          <span class="time-person">${escapeHtml(personText)}</span>
+        </button>
+      `;
+    }
+
+    function renderTimePicker() {
+      if (!currentRoom) return;
+
+      const filters = getFilterValues();
+      const slots = createTimeSlots();
+
+      modalTitle.textContent = '选择可预定时间';
+      modalSubtitle.textContent = `${currentRoom.name} · ${filters.date} · 00:00-24:00，共 48 个半小时块，已预定块会显示预定人。`;
+
+      modalBody.innerHTML = `
+        <div class="time-summary">
+          <strong>${escapeHtml(currentRoom.name)} · ${escapeHtml(filters.date)} · ${escapeHtml(filters.people)} · ${escapeHtml(filters.device)}</strong>
+          <span>已选择：${escapeHtml(formatSelectedSlots(selectedSlots))}</span>
+        </div>
+
+        <div class="time-picker-field">
+          <label for="modalDateSelect">日期</label>
+          <select id="modalDateSelect" class="filter-select">
+            <option>今天</option>
+            <option>明天</option>
+            <option>下周二</option>
+            <option>自定义</option>
+          </select>
+        </div>
+
+        <div class="time-grid" role="listbox" aria-label="${escapeAttr(currentRoom.name)} 半小时时间块">
+          ${slots.map(function(slot) { return renderTimeSlot(slot, currentRoom.name); }).join('')}
+        </div>
+
+        <div class="time-legend">
+          <span class="legend-item"><span class="legend-dot available"></span>可选</span>
+          <span class="legend-item"><span class="legend-dot selected"></span>已选择</span>
+          <span class="legend-item"><span class="legend-dot booked"></span>已预定</span>
+          <span class="legend-item"><span class="legend-dot review"></span>需确认</span>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" onclick="closeBooking()">返回</button>
+          <button class="btn btn-primary" id="submitSelectedSlots" type="button" ${selectedSlots.length ? '' : 'disabled'}>提交预定信息</button>
+        </div>
+      `;
+
+      const dateSelect = document.getElementById('modalDateSelect');
+      dateSelect.value = filters.date;
+      dateSelect.addEventListener('change', function() {
+        filterSelects[0].value = dateSelect.value;
+        renderRooms();
+        renderTimePicker();
+      });
+
+      document.querySelectorAll('.time-slot').forEach(function(slotButton) {
+        slotButton.addEventListener('click', function() {
+          const time = slotButton.dataset.time;
+          if (slotButton.disabled) return;
+
+          const index = selectedSlots.indexOf(time);
+          if (index >= 0) {
+            selectedSlots.splice(index, 1);
+          } else {
+            selectedSlots.push(time);
+            selectedSlots.sort(function(a, b) { return timeToIndex(a) - timeToIndex(b); });
+          }
+
+          renderTimePicker();
+        });
+      });
+
+      document.getElementById('submitSelectedSlots').addEventListener('click', submitSelectedBooking);
+    }
+
+    function openTimePicker(roomName) {
+      currentRoom = roomData.find(function(room) { return room.name === roomName; });
+      if (!currentRoom) return;
+
+      selectedSlots = [];
+      renderTimePicker();
+      modal.classList.add('show');
+    }
+
+    function openBooking(roomName) {
+      openTimePicker(roomName);
+    }
+
+    function closeBooking() {
+      currentRoom = null;
+      selectedSlots = [];
+      modal.classList.remove('show');
+    }
+
+    function confirmBooking() {
+      submitSelectedBooking();
+    }
+
+    function submitSelectedBooking() {
+      if (!currentRoom || selectedSlots.length === 0) {
+        showToast('请选择时间块', '请先勾选至少一个未被预定的半小时块。');
+        return;
+      }
+
+      const filters = getFilterValues();
+      const selectedTime = formatSelectedSlots(selectedSlots);
+      const roomName = currentRoom.name;
+
+      closeBooking();
+      showToast(
+        '预定信息已提交',
+        `${roomName} · ${filters.date} · ${selectedTime} · ${filters.people} · ${filters.device}。Agent 正在锁定目标时段，并进行最终冲突校验。`
+      );
+
+      appendMessage(
+        'Agent',
+        `已收到 ${roomName} 的预定提交：${filters.date} ${selectedTime}。正在检查最终冲突，稍后可在「我的预约」查看结果。`,
+        'agent'
+      );
+    }
+
+    function showToast(title, message) {
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(hideToast, 4200);
+    }
+
+    function hideToast() {
+      toast.classList.remove('show');
+    }
+
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      appendMessage('你', text, 'user');
+      chatInput.value = '';
+
+      window.setTimeout(() => {
+        appendMessage(
+          'Agent',
+          '已根据你的补充更新筛选上下文。若涉及时间、人数或设备变化，我会重新检查开放规则、冲突记录和推荐排序。',
+          'agent'
+        );
+      }, 360);
+    }
+
+    function sendQuick(text) {
+      appendMessage('你', text, 'user');
+
+      if (text.includes('14:00')) {
+        filterSelects[1].value = '14:00-15:00';
+        renderRooms();
+      }
+
+      if (text.includes('排除活动室')) {
+        appendMessage('Agent', '已记录排除条件。当前列表仍保留不可用/需确认项用于解释过滤原因。', 'agent');
+        return;
+      }
+
+      window.setTimeout(() => {
+        appendMessage('Agent', '已记录该补充条件，并同步到当前会议室筛选上下文。', 'agent');
+      }, 260);
+    }
+
+    function appendMessage(label, text, type) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'message ' + type;
+
+      const labelEl = document.createElement('div');
+      labelEl.className = 'message-label';
+      labelEl.textContent = label;
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+
+      wrapper.appendChild(labelEl);
+      wrapper.appendChild(bubble);
+      chatScroll.appendChild(wrapper);
+      chatScroll.scrollTop = chatScroll.scrollHeight;
+    }
+
+    viewTabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        viewTabs.forEach(function(item) {
+          item.classList.remove('active');
+          item.setAttribute('aria-pressed', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-pressed', 'true');
+
+        const isList = tab.textContent.trim() === '列表';
+        roomGrid.style.display = isList ? 'none' : 'grid';
+        roomList.style.display = isList ? 'block' : 'none';
+      });
+    });
+
+    filterSelects.forEach(function(select) {
+      select.addEventListener('change', function() {
+        renderRooms();
+        if (currentRoom && modal.classList.contains('show')) {
+          renderTimePicker();
+        }
+      });
+    });
+
+    clearFilters.addEventListener('click', function() {
+      filterSelects[0].value = '下周二';
+      filterSelects[1].value = '10:00-11:00';
+      filterSelects[2].value = '5-6 人';
+      filterSelects[3].value = '白板';
+      renderRooms();
+
+      if (currentRoom && modal.classList.contains('show')) {
+        renderTimePicker();
+      }
+
+      appendMessage('Agent', '已清空手动筛选，恢复为下周二 10:00—11:00、5-6 人、白板。', 'agent');
+    });
+
+    roomGrid.addEventListener('click', function(event) {
+      const button = event.target.closest('button');
+      if (button && button.disabled) return;
+
+      const card = event.target.closest('[data-room-card]');
+      if (card) {
+        openTimePicker(card.dataset.room);
+      }
+    });
+
+    roomListScroll.addEventListener('click', function(event) {
+      const button = event.target.closest('button');
+      if (button && button.disabled) return;
+
+      const row = event.target.closest('[data-room-list-row]');
+      if (row) {
+        openTimePicker(row.dataset.room);
+      }
+    });
+
+    modal.addEventListener('click', function(event) {
+      if (event.target === modal) closeBooking();
+    });
+
+    chatInput.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+      }
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeBooking();
+        hideToast();
+      }
+    });
+
+    renderRooms();
+  </script>
+</body>
+</html>

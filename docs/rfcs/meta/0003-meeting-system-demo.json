@@ -1,0 +1,71 @@
+{
+  "affects": "frontend, backend, docs/rfcs",
+  "created": "2026-07-31",
+  "priority": "P2",
+  "related": [],
+  "requires": [],
+  "rfc": "0003",
+  "status": "draft",
+  "tags": [
+    "meeting",
+    "demo",
+    "frontend",
+    "backend"
+  ],
+  "tasks": [
+    {
+      "depends_on": [],
+      "id": "T1",
+      "ref": null,
+      "status": "pending",
+      "title": "建立前后端 Demo 项目结构与示例数据"
+    },
+    {
+      "depends_on": [
+        "T1"
+      ],
+      "id": "T2",
+      "ref": null,
+      "status": "pending",
+      "title": "实现后端领域模型与可用性算法"
+    },
+    {
+      "depends_on": [
+        "T2"
+      ],
+      "id": "T3",
+      "ref": null,
+      "status": "pending",
+      "title": "实现查询、预约、停用规则和合并资源 API"
+    },
+    {
+      "depends_on": [
+        "T3"
+      ],
+      "id": "T4",
+      "ref": null,
+      "status": "pending",
+      "title": "实现前端自然语言与表单混合交互"
+    },
+    {
+      "depends_on": [
+        "T4"
+      ],
+      "id": "T5",
+      "ref": null,
+      "status": "pending",
+      "title": "串联四个基础验收场景"
+    },
+    {
+      "depends_on": [
+        "T5"
+      ],
+      "id": "T6",
+      "ref": null,
+      "status": "pending",
+      "title": "补充测试、验收说明和 README"
+    }
+  ],
+  "title": "会议系统 Demo 前后端设计",
+  "updated": "2026-07-31"
+}

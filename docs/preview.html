@@ -566,11 +566,6 @@
       background: var(--danger-soft);
     }
 
-    .status-pill.busy {
-      color: #92400e;
-      background: #fef3c7;
-    }
-
     .status-pill.review {
       color: #475569;
       background: #f1f5f9;
@@ -1053,6 +1048,32 @@
       line-height: 1.5;
     }
 
+    .time-picker-field {
+      display: grid;
+      gap: 8px;
+      margin: 12px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .time-picker-field select {
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text-main);
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 750;
+      outline: none;
+    }
+
+    .time-picker-field select:focus {
+      border-color: rgba(37, 99, 235, 0.45);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+    }
+
     .time-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1107,7 +1128,12 @@
       border-color: rgba(100, 116, 139, 0.2);
       background: #f8fafc;
       color: #475569;
-      cursor: not-allowed;
+      cursor: pointer;
+    }
+
+    .time-slot.needs-review:hover:not(:disabled) {
+      border-color: rgba(100, 116, 139, 0.35);
+      background: #e2e8f0;
     }
 
     .time-slot .time-label {
@@ -1277,7 +1303,7 @@
           <div class="section-title-row">
             <div>
               <h2 id="filter-title">手动筛选</h2>
-              <p>选择日期、时间、人数和设备后，下方会议室列表会保持对应筛选口径。</p>
+              <p>选择日期、时间、人数和设备后，下方会议室会保持对应筛选口径。</p>
             </div>
             <button class="btn btn-secondary btn-sm" id="clearFilters" type="button">清空筛选</button>
           </div>
@@ -1335,8 +1361,8 @@
         <section class="room-section" aria-labelledby="room-title">
           <div class="room-toolbar">
             <div>
-              <h2 id="room-title">所有会议室列表</h2>
-              <p>按当前筛选条件展示会议室容量、设备、位置、可用时段与状态。</p>
+              <h2 id="room-title">所有会议室</h2>
+              <p>按当前筛选条件展示会议室容量、设备、位置、可预定时段与状态。</p>
             </div>
             <div class="view-tabs" aria-label="视图切换">
               <button class="view-tab active" type="button">卡片</button>
@@ -1899,7 +1925,7 @@
 
         <div class="time-picker-field">
           <label for="modalDateSelect">日期</label>
-          <select id="modalDateSelect" class="filter-select">
+          <select id="modalDateSelect" class="modal-select">
             <option>今天</option>
             <option>明天</option>
             <option>下周二</option>
